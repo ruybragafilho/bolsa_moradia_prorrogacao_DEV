@@ -73,4 +73,20 @@ function getProrrogacaoDataLimite( idCaso ) {
 
 
 
+// ####   TESTE   ####
+
+function teste_getProrrogacaoDataLimite() {
+
+  let statusProrrogacao = getProrrogacaoDataLimite( 10 );
+
+  console.log( "STATUS PRORROGAÇÃO - INÍCIO\n" );
+  console.log( BUFFER_FILA[10-1][REFERENCIA_FAMILIAR] );   
+  console.log( statusProrrogacao );
+  console.log( "STATUS PRORROGAÇÃO - FIM" );
+
+}
+
+
+
+
 
