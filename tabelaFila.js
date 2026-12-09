@@ -47,6 +47,7 @@ const JUSTIFICATIVA_ALTERACAO_DATA_LIMITE = 16;
 const PERFIL_COMPLETO            = 17;
 const PERFIL_GENERO              = 18;
 const PERFIL_ORIENTACAO_SEXUAL   = 19;
+const PRORROGACAO_DATA_LIMITE    = 20;
 
 
 
@@ -63,11 +64,11 @@ const PERFIL_ORIENTACAO_SEXUAL   = 19;
  *    1 - Não convocado
  *    2 - Convocado
  */       
-function getSituacaoCaso( idCaso ) {
+function getProrrogacaoDataLimite( idCaso ) {
 
-  return BUFFER_FILA[idCaso-1][SITUACAO_BENEFICIO];
+  return BUFFER_FILA[idCaso-1][PRORROGACAO_DATA_LIMITE];
 
-} // Fim da função getSituacaoCaso
+} // Fim da função getProrrogacaoDataLimite
 
 
 
