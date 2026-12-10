@@ -72,6 +72,42 @@ function getProrrogacaoDataLimite( idCaso ) {
 
 
 
+/**
+ * Função backend que retorna um array com os casos elegíveis à prorrogação de data limite
+ * 
+ *     Dias restantes até a data limite == 15
+ *     Data limite já foi prorrogada == false
+ *  
+ */       
+function getCasosDataLimiteProrrogavel() {
+
+  let casos_elegiveis = BUFFER_FILA.filter( caso => {
+
+    let num_dias = 0;
+
+    if( caso[DATA_LIMITE] != "" && caso[DATA_LIMITE] != " " ) {
+
+      num_dias = calcularIntervaloEmDias( formatarData( caso[DATA_LIMITE] ) );
+
+      if( num_dias <= 15  &&  caso[PRORROGACAO_DATA_LIMITE] == 0 )  {
+        return true;
+      }
+    } 
+
+    return false;
+
+  }); // Fim do filter
+
+  return casos_elegiveis;
+
+} // Fim da função function getCasosDataLimiteProrrogavel
+
+
+
+
+
+
+
 
 // ####   TESTE   ####
 
@@ -85,6 +121,27 @@ function teste_getProrrogacaoDataLimite() {
   console.log( "STATUS PRORROGAÇÃO - FIM" );
 
 }
+
+
+
+function teste_getCasosDataLimiteProrrogavel() {
+
+  let cassosProrrogaveis = getCasosDataLimiteProrrogavel();
+
+  console.log( "CASOS ELEGÍVEIS - INÍCIO\n" );
+  if(  cassosProrrogaveis.length > 0  ) {
+
+    cassosProrrogaveis.forEach( caso => {
+
+      console.log( caso[REFERENCIA_FAMILIAR] + " - " + caso[CPF_RF] + " - " + caso[DATA_LIMITE] + " - " + caso[PRORROGACAO_DATA_LIMITE] );
+
+    });
+
+  }  
+  console.log( "CASOS ELEGÍVEIS - FIM\n" );  
+
+}
+
 
 
 
