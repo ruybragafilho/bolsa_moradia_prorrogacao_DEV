@@ -47,7 +47,7 @@ const JUSTIFICATIVA_ALTERACAO_DATA_LIMITE = 16;
 const PERFIL_COMPLETO            = 17;
 const PERFIL_GENERO              = 18;
 const PERFIL_ORIENTACAO_SEXUAL   = 19;
-const PRORROGACAO_DATA_LIMITE    = 20;
+const DATA_LIMITE_JA_PRORROGADA  = 20;
 
 
 
@@ -66,7 +66,7 @@ const PRORROGACAO_DATA_LIMITE    = 20;
  */       
 function getProrrogacaoDataLimite( idCaso ) {
 
-  return BUFFER_FILA[idCaso-1][PRORROGACAO_DATA_LIMITE];
+  return BUFFER_FILA[idCaso-1][DATA_LIMITE_JA_PRORROGADA];
 
 } // Fim da função getProrrogacaoDataLimite
 
@@ -89,7 +89,7 @@ function getCasosDataLimiteProrrogavel() {
 
       num_dias = calcularIntervaloEmDias( formatarData( caso[DATA_LIMITE] ) );
 
-      if( num_dias <= 15  &&  caso[PRORROGACAO_DATA_LIMITE] == 0 )  {
+      if( num_dias <= 15  &&  caso[DATA_LIMITE_JA_PRORROGADA] == 0 )  {
         return true;
       }
     } 
@@ -133,7 +133,7 @@ function teste_getCasosDataLimiteProrrogavel() {
 
     cassosProrrogaveis.forEach( caso => {
 
-      console.log( caso[REFERENCIA_FAMILIAR] + " - " + caso[CPF_RF] + " - " + caso[DATA_LIMITE] + " - " + caso[PRORROGACAO_DATA_LIMITE] );
+      console.log( caso[REFERENCIA_FAMILIAR] + " - " + caso[CPF_RF] + " - " + caso[DATA_LIMITE] + " - " + caso[DATA_LIMITE_JA_PRORROGADA] );
 
     });
 
